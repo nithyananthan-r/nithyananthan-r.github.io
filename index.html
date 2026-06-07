@@ -63,6 +63,16 @@
       cursor: none;
     }
 
+    /* GLOBAL FONT RESET FOR ALL TEXT ELEMENTS */
+    body, p, span, div, h1, h2, h3, h4, h5, h6, a, li, button, input, textarea, .card-3d, .proj-3d, .board-3d, .metric-card, .hero-content, .terminal-3d, .contact-3d, footer, .tag-3d, .proj-body, .card-title, .proj-name, .board-3d h4, .board-3d p, .metric-number, .section-title, .logo, .nav-links a, .btn-primary, .btn-ghost, .cta-btn-3d, .hero-sub, .hero-badge, .section-eyebrow, .section-sub, .proj-badge, .proj-status, .metric-label {
+      font-family: 'Inter', 'Space Grotesk', sans-serif;
+    }
+
+    /* Only monospace for terminal and typed text */
+    .terminal-3d .term-content, .hero-typed, .typed-text {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace !important;
+    }
+
     /* Comet Cursor */
     .comet-cursor {
       position: fixed;
@@ -102,26 +112,6 @@
         cursor: auto;
       }
     }
-
-    /* Menu Overlay - HIGHEST z-index to cover everything
-    .menu-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(8px);
-      z-index: 99999;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .menu-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    } */
 
     /* 3D Canvas Background */
     #threeCanvas {
@@ -171,7 +161,6 @@
     }
 
     .logo {
-      font-family: 'Space Grotesk', monospace;
       font-size: 22px;
       font-weight: 700;
       background: linear-gradient(135deg, #0f172a, var(--accent-primary));
@@ -194,7 +183,6 @@
       background: none;
     }
 
-    /* standalone theme icon in nav */
     .theme-icon-only {
       background: rgba(128, 128, 128, 0.2);
       border: 1px solid var(--glass-border);
@@ -301,7 +289,6 @@
     }
 
     .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(44px, 6vw, 80px);
       line-height: 1.08;
       font-weight: 700;
@@ -324,7 +311,6 @@
     }
 
     .hero-typed {
-      font-family: monospace;
       font-size: 14px;
       background: rgba(0, 0, 0, 0.03);
       display: inline-block;
@@ -417,7 +403,6 @@
     }
 
     .metric-number {
-      font-family: 'Space Grotesk', monospace;
       font-size: 52px;
       font-weight: 800;
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
@@ -451,7 +436,6 @@
     }
 
     .section-title {
-      font-family: 'Space Grotesk', sans-serif;
       font-size: clamp(36px, 4vw, 52px);
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -479,6 +463,12 @@
       border: 1px solid var(--card-border);
       transition: all 0.4s ease;
       box-shadow: var(--shadow-3d);
+    }
+
+    .card-3d p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
     }
 
     .card-3d:hover {
@@ -534,6 +524,12 @@
       border: 1px solid var(--card-border);
     }
 
+    .proj-3d p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
     .proj-3d:hover {
       transform: translateY(-6px);
       border-color: var(--accent-primary);
@@ -562,7 +558,6 @@
       font-size: 24px;
       font-weight: 700;
       margin-top: 8px;
-      font-family: 'Space Grotesk', monospace;
     }
 
     .proj-status {
@@ -577,6 +572,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      font-weight: 600;
     }
 
     .pulse-dot {
@@ -641,6 +637,17 @@
       color: var(--accent-primary);
     }
 
+    .board-3d h4 {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .board-3d p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .terminal-3d {
       background: var(--terminal-bg);
       border-radius: 20px;
@@ -676,7 +683,6 @@
 
     .term-content {
       padding: 24px;
-      font-family: monospace;
       font-size: 12px;
       line-height: 1.8;
       color: var(--terminal-text);
@@ -769,7 +775,7 @@
       transform: translateY(0);
     }
 
-    /* Mobile Responsive - fixed drawer z-index */
+    /* Mobile Responsive */
     @media (max-width: 880px) {
       .desktop-only {
         display: none;
@@ -786,7 +792,6 @@
         display: block;
       }
 
-      /* Drawer Menu - highest z-index above overlay */
       .nav-links {
         position: fixed;
         top: 80px;
@@ -872,7 +877,6 @@
 <body>
   <div id="threeCanvas"></div>
   <canvas id="meteorCanvas"></canvas>
-  <!-- <div id="menuOverlay" class="menu-overlay"></div> -->
 
   <div class="content">
     <nav>
@@ -1194,7 +1198,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     (function () {
-      // Comet Cursor (unchanged)
+      // Comet Cursor
       const cometCursor = document.createElement('div');
       cometCursor.className = 'comet-cursor';
       document.body.appendChild(cometCursor);
@@ -1245,7 +1249,7 @@
       }
       animateCursor();
 
-      // 3D Scene same as original but minor cleanup
+      // 3D Scene
       const container = document.getElementById('threeCanvas');
       const scene = new THREE.Scene(); scene.background = null;
       const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -1326,7 +1330,7 @@
       animate3D();
       window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
 
-      // Meteor shower (kept)
+      // Meteor shower
       const meteorCanvas = document.getElementById('meteorCanvas');
       const ctx = meteorCanvas.getContext('2d');
       let meteors = [];
@@ -1350,7 +1354,7 @@
       document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
       const cursorBlink = document.getElementById('cursorBlink'); if (cursorBlink) setInterval(() => cursorBlink.style.opacity = cursorBlink.style.opacity === '0' ? '1' : '0', 540);
 
-      // unified theme toggle: using nav icon, desktop removed previous desktop toggle. handle all changes.
+      // unified theme toggle
       const themeIcon = document.getElementById('navThemeIcon');
       const drawerToggle = document.getElementById('themeToggleMobileDrawer');
       function updateThemeUI() {
@@ -1364,19 +1368,18 @@
       if (drawerToggle) drawerToggle.addEventListener('click', toggleTheme);
       updateThemeUI();
 
-      // Mobile nav overlay with correct z-index: ensure it works and closes
+      // Mobile nav
       const hamburger = document.getElementById('hamburgerBtn');
       const navLinks = document.getElementById('navLinks');
-      const menuOverlay = document.getElementById('menuOverlay');
-      function closeMenu() { navLinks.classList.remove('open'); menuOverlay.classList.remove('active'); document.body.style.overflow = ''; }
-      function openMenu() { navLinks.classList.add('open'); menuOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+      function closeMenu() { navLinks.classList.remove('open'); document.body.style.overflow = ''; }
+      function openMenu() { navLinks.classList.add('open'); document.body.style.overflow = 'hidden'; }
       if (hamburger && navLinks) {
         hamburger.addEventListener('click', (e) => { e.stopPropagation(); navLinks.classList.contains('open') ? closeMenu() : openMenu(); });
-        // menuOverlay.addEventListener('click', closeMenu);
         document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', closeMenu));
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks.classList.contains('open')) closeMenu(); });
       }
     })();
   </script>
 </body>
+
 </html>
