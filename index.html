@@ -3,7 +3,9 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nithyananthan — Full Stack & Embedded Systems Architect. Warehouse control systems, industrial automation, firmware and mobile apps.">
+  <meta name="theme-color" content="#0a0a1a">
   <title>Nithyananthan | Full Stack & Embedded</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
@@ -871,7 +873,281 @@
         padding: 24px;
       }
     }
+
+    /* =====================================================================
+       DESIGN FIXES
+       ===================================================================== */
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+    :root {
+      --content-pad: max(60px, calc((100vw - 1240px) / 2));
+      --accent-text: #2563eb;
+    }
+    body.dark { --accent-text: #60a5fa; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* keep content in a readable column on very wide screens */
+    .hero, section, footer {
+      padding-left: var(--content-pad);
+      padding-right: var(--content-pad);
+    }
+    .hero { min-height: 100vh; min-height: 100svh; }
+
+    /* readable type sizes + AA contrast for small accent text */
+    .hero-badge, .section-eyebrow, .proj-badge, .tag-3d, .typed-text { color: var(--accent-text); }
+    .hero-badge { font-size: 12px; letter-spacing: 0.04em; }
+    .section-eyebrow { font-size: 12px; }
+    .proj-badge { font-size: 12px; }
+    .tag-3d { font-size: 12px; padding: 5px 12px; }
+    .metric-label { font-size: 12px; }
+    .proj-status { font-size: 11px; color: #047857; }
+    body.dark .proj-status { color: #34d399; }
+    .card-3d p, .proj-3d p { font-size: 15px; line-height: 1.65; }
+    .board-3d p { font-size: 13px; }
+    .term-content { font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+    .cta-btn-3d { color: #2563eb; }
+    body.dark .tag-3d { background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.3); }
+    body.dark .metric-card { border-right-color: rgba(255, 255, 255, 0.06); }
+
+    .hero-typed {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+    }
+    body.dark .hero-typed { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); }
+
+    /* project header: badge + status on one row, name below (no more overlap) */
+    .proj-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+    .proj-status { position: static; order: 2; }
+    .proj-badge { order: 1; }
+    .proj-name { order: 3; flex-basis: 100%; margin-top: 4px; }
+
+    /* cards need positioning for the spotlight layer */
+    .card-3d, .proj-3d, .board-3d { position: relative; overflow: hidden; }
+
+    /* floating contact button: tidy link style */
+    .bottom-contact-btn { text-decoration: none; }
+
+    /* =====================================================================
+       ANIMATIONS
+       ===================================================================== */
+
+    /* scroll progress bar */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), #ec4899);
+      z-index: 100001; pointer-events: none;
+    }
+
+    /* nav entrance, shrink on scroll, link underline, active state */
+    nav {
+      animation: navIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      transition: top 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    nav.scrolled { top: 10px; padding-top: 8px; padding-bottom: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); }
+    @keyframes navIn { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+
+    .nav-links > a:not(.nav-cta) { position: relative; }
+    .nav-links > a:not(.nav-cta)::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+    }
+    .nav-links > a:not(.nav-cta):hover::after,
+    .nav-links > a.active::after { transform: scaleX(1); }
+    .nav-links > a.active { color: var(--accent-primary); }
+
+    .theme-icon-only i, .theme-toggle-mobile-drawer i { display: inline-block; animation: spinIn 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
+    @keyframes spinIn { from { transform: rotate(-180deg) scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* staggered scroll reveal (delay comes from --stagger, set in JS) */
+    .reveal { opacity: 0; transform: translateY(30px); }
+    .reveal.visible {
+      opacity: 1; transform: none;
+      animation: revealUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--stagger, 0ms) backwards;
+    }
+    @keyframes revealUp { from { opacity: 0; transform: translateY(40px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+    .card-3d.reveal, .proj-3d.reveal, .board-3d.reveal, .metric-card.reveal {
+      transition: transform 0.25s ease-out, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    /* hero */
+    .hero-badge i { display: inline-block; animation: spinY 4s linear infinite; }
+    @keyframes spinY { to { transform: rotateY(360deg); } }
+    .hero h1 .accent-grad, .metric-number {
+      background-size: 200% auto;
+      animation: gradShift 6s ease-in-out infinite;
+    }
+    @keyframes gradShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .btn-primary, .nav-cta { position: relative; overflow: hidden; }
+    .btn-primary::after, .nav-cta::after {
+      content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg); animation: shimmer 3.5s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes shimmer { 0%, 60% { left: -120%; } 100% { left: 140%; } }
+    .btn-primary i { transition: transform 0.3s ease; }
+    .btn-primary:hover i { transform: translateX(5px); }
+
+    .scroll-cue {
+      position: absolute; left: 50%; bottom: 28px; translate: -50% 0;
+      width: 26px; height: 42px; border: 2px solid var(--text-muted); border-radius: 16px;
+      opacity: 0.7; transition: opacity 0.3s;
+    }
+    .scroll-cue:hover { opacity: 1; }
+    .scroll-cue span {
+      position: absolute; top: 8px; left: 50%; width: 4px; height: 8px; margin-left: -2px;
+      border-radius: 2px; background: var(--accent-primary); animation: wheel 1.8s ease-in-out infinite;
+    }
+    @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+
+    /* metrics */
+    .metric-number { display: inline-block; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .metric-card:hover .metric-number { transform: scale(1.1); }
+
+    /* section title underline draws in */
+    .section-title::after {
+      content: ''; display: block; height: 4px; width: 0; margin-top: 14px; border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+    }
+    .section-title.visible::after { width: 72px; }
+    .contact-3d .section-title::after { margin-left: auto; margin-right: auto; }
+
+    /* cards: mouse spotlight, 3D tilt, icon + tag motion */
+    .card-3d::after, .proj-3d::after, .board-3d::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 92, 246, 0.16), transparent 55%);
+    }
+    .card-3d:hover::after, .proj-3d:hover::after, .board-3d:hover::after { opacity: 1; }
+
+    .card-3d.visible, .proj-3d.visible {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+    .card-3d.visible:hover { transform: perspective(900px) translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+    .proj-3d.visible:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+    .board-3d.visible:hover { transform: translateY(-4px); }
+
+    .card-icon { display: inline-block; transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .card-3d:hover .card-icon { transform: translateY(-4px) rotate(-8deg) scale(1.12); }
+    .tag-3d { transition: transform 0.25s ease, background 0.25s ease; }
+    .card-3d:hover .tag-3d, .proj-3d:hover .tag-3d { transform: translateY(-2px); }
+    .tag-3d:nth-child(2) { transition-delay: 0.04s; }
+    .tag-3d:nth-child(3) { transition-delay: 0.08s; }
+    .tag-3d:nth-child(4) { transition-delay: 0.12s; }
+
+    .board-icon-3d { animation: floaty 4s ease-in-out infinite; transition: background 0.3s; }
+    .board-3d:nth-child(2) .board-icon-3d { animation-delay: -0.6s; }
+    .board-3d:nth-child(3) .board-icon-3d { animation-delay: -1.2s; }
+    .board-3d:nth-child(4) .board-icon-3d { animation-delay: -1.8s; }
+    .board-3d:nth-child(5) .board-icon-3d { animation-delay: -2.4s; }
+    .board-3d:nth-child(6) .board-icon-3d { animation-delay: -3s; }
+    @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+    .board-3d:hover .board-icon-3d { background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.3)); }
+
+    /* terminal: lines type in one after another, blinking caret at the end */
+    .terminal-3d .term-content > div { opacity: 0; transform: translateX(-10px); }
+    .terminal-3d.visible .term-content > div {
+      animation: termLine 0.5s ease forwards; animation-delay: calc(var(--i, 0) * 0.5s + 0.4s);
+    }
+    .term-content > div:nth-child(1) { --i: 0; }
+    .term-content > div:nth-child(2) { --i: 1; }
+    .term-content > div:nth-child(3) { --i: 2; }
+    .term-content > div:nth-child(4) { --i: 3; }
+    .term-content > div:nth-child(5) { --i: 4; }
+    .term-content > div:nth-child(6) { --i: 5; }
+    @keyframes termLine { to { opacity: 1; transform: none; } }
+    .term-content::after { content: '\2588'; color: #3b82f6; animation: caret 1s steps(1) infinite; }
+    @keyframes caret { 50% { opacity: 0; } }
+
+    /* contact: drifting glow orbs + pulsing CTA ring */
+    .contact-3d { overflow: hidden; }
+    .contact-3d > * { position: relative; z-index: 1; }
+    .contact-3d::before, .contact-3d::after {
+      content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      filter: blur(90px); opacity: 0.35; pointer-events: none; z-index: 0;
+    }
+    .contact-3d::before { background: #3b82f6; top: -140px; left: -100px; animation: drift 14s ease-in-out infinite; }
+    .contact-3d::after { background: #8b5cf6; bottom: -160px; right: -100px; animation: drift 18s ease-in-out infinite reverse; }
+    @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 80px 50px; } }
+
+    .cta-btn-3d { position: relative; }
+    .cta-btn-3d::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      border: 2px solid rgba(255, 255, 255, 0.7); animation: ring 2.4s ease-out infinite; pointer-events: none;
+    }
+    @keyframes ring { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.25, 1.6); opacity: 0; } }
+    .cta-btn-3d i { display: inline-block; transition: transform 0.4s ease; }
+    .cta-btn-3d:hover i { transform: translate(4px, -4px) rotate(8deg); }
+
+    /* floating contact button: appears after the hero, gently bobs */
+    .bottom-contact-btn {
+      opacity: 0; pointer-events: none; transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease;
+      animation: bob 3s ease-in-out infinite;
+    }
+    .bottom-contact-btn.show { opacity: 1; pointer-events: auto; transform: none; }
+    .bottom-contact-btn:hover { box-shadow: 0 10px 28px rgba(59, 130, 246, 0.5); }
+    @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+    /* =====================================================================
+       RESPONSIVE FIXES
+       ===================================================================== */
+    @media (hover: none), (pointer: coarse) {
+      .comet-cursor, .comet-tail { display: none; }
+      body { cursor: auto; }
+    }
+
+    @media (max-width: 880px) {
+      :root { --content-pad: 24px; }
+      nav { padding: 10px 18px; }
+      .logo { font-size: 18px; gap: 10px; }
+      .nav-links { max-height: calc(100vh - 110px); overflow-y: auto; }
+      .nav-links > a::after { display: none; }
+      .metric-card { padding: 32px 16px; border-bottom: 1px solid rgba(128, 128, 128, 0.12); }
+      .metric-card:nth-child(2n) { border-right: none; }
+      .metric-number { font-size: 40px; }
+      .scroll-cue { display: none; }
+      .bottom-contact-btn { right: 16px; bottom: 16px; width: 52px; height: 52px; padding: 0; justify-content: center; }
+      .bottom-contact-btn span { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: clamp(32px, 9.5vw, 48px); overflow-wrap: anywhere; }
+      .hero-actions a { flex: 1 1 100%; justify-content: center; }
+      .hero-typed { font-size: 12px; max-width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+      #meteorCanvas { display: none; }
+      .reveal, .terminal-3d .term-content > div { opacity: 1; transform: none; }
+    }
   </style>
+  <noscript>
+    <style>
+      .reveal, .terminal-3d .term-content > div { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 </head>
 
 <body>
@@ -882,11 +1158,11 @@
     <nav>
       <div class="logo">
         NITHYANANTHAN<span>.</span>
-        <div id="navThemeIcon" class="theme-icon-only">
+        <div id="navThemeIcon" class="theme-icon-only" role="button" tabindex="0" aria-label="Toggle dark mode">
           <i class="fas fa-moon"></i>
         </div>
       </div>
-      <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-bars"></i></button>
       <div class="nav-links" id="navLinks">
         <a href="#stack">STACK</a>
         <a href="#projects">SYSTEMS</a>
@@ -894,7 +1170,7 @@
         <a href="#mobile">MOBILE</a>
         <a href="#contact">CONNECT</a>
         <div class="mobile-only">
-          <div id="themeToggleMobileDrawer" class="theme-toggle-mobile-drawer"><i class="fas fa-moon"></i><span>Dark
+          <div id="themeToggleMobileDrawer" class="theme-toggle-mobile-drawer" role="button" tabindex="0" aria-label="Toggle dark mode"><i class="fas fa-moon"></i><span>Dark
               Mode</span></div>
           <a href="#contact" class="nav-cta">ENGAGE</a>
         </div>
@@ -905,6 +1181,7 @@
     </nav>
 
     <section class="hero">
+      <a href="#stack" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
       <div class="hero-content">
         <div class="hero-badge reveal"><i class="fas fa-cube"></i> FULL STACK & INDUSTRIAL ARCHITECT</div>
         <h1 class="reveal">Nithyananthan<br><span class="accent-grad">Engineering the</span><br>Physical & Digital</h1>
@@ -1188,12 +1465,12 @@
     <footer>
       <div class="logo" style="font-size: 18px;">R. NITHYANANTHAN</div>
       <div style="font-size: 12px; color: var(--text-muted);">Full Stack & Embedded Systems Architect</div>
-      <div style="font-size: 11px; color: var(--text-muted);">© 2025 All rights reserved</div>
+      <div style="font-size: 11px; color: var(--text-muted);">© <span id="year">2025</span> All rights reserved</div>
     </footer>
   </div>
 
-  <button class="bottom-contact-btn" onclick="window.location.href='mailto:nithyananthan@engineer.dev'"><i
-      class="fas fa-envelope"></i> Contact Me</button>
+  <a href="mailto:anandhanking707@gmail.com" class="bottom-contact-btn" aria-label="Email me"><i
+      class="fas fa-envelope"></i> <span>Contact Me</span></a>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
@@ -1257,6 +1534,7 @@
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setClearColor(0x000000, 0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       container.appendChild(renderer.domElement);
       const group = new THREE.Group();
       const coreGeo = new THREE.IcosahedronGeometry(2.4, 0);
@@ -1304,12 +1582,13 @@
       particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
       const particleSystem = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0x88aaff, size: 0.08, transparent: true, opacity: 0.5 }));
       scene.add(particleSystem);
-      let time = 0;
+      let time = 0, px = 0, py = 0, tx = 0, ty = 0;
       function animate3D() {
         requestAnimationFrame(animate3D);
         time += 0.012;
-        group.rotation.y = time * 0.15;
-        group.rotation.x = Math.sin(time * 0.1) * 0.1;
+        px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+        group.rotation.y = time * 0.15 + px;
+        group.rotation.x = Math.sin(time * 0.1) * 0.1 + py;
         group.rotation.z = Math.cos(time * 0.07) * 0.08;
         satellites.forEach(sat => {
           sat.userData.angle += sat.userData.speed;
@@ -1328,7 +1607,19 @@
         renderer.render(scene, camera);
       }
       animate3D();
-      window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+      // keep the 3D scene on the right of the hero on desktop (it used to sit behind the text)
+      function layoutScene() {
+        const aspect = window.innerWidth / window.innerHeight;
+        if (window.innerWidth > 880 && aspect > 1.1) {
+          group.position.set(Math.min(5, 5.67 * aspect * 0.45), -0.2, 0);
+          group.scale.setScalar(0.85);
+        } else {
+          group.position.set(0, 2.6, -3);
+          group.scale.setScalar(0.8);
+        }
+      }
+      layoutScene();
+      window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); layoutScene(); });
 
       // Meteor shower
       const meteorCanvas = document.getElementById('meteorCanvas');
@@ -1363,20 +1654,91 @@
         if (themeIcon) themeIcon.innerHTML = `<i class="fas ${iconClass}"></i>`;
         if (drawerToggle) drawerToggle.innerHTML = `<i class="fas ${iconClass}"></i><span>${isDark ? 'Light Mode' : 'Dark Mode'}</span>`;
       }
-      function toggleTheme() { document.body.classList.toggle('dark'); updateThemeUI(); }
+      function toggleTheme() {
+        document.body.classList.toggle('dark');
+        try { localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (e) { }
+        updateThemeUI();
+      }
       if (themeIcon) themeIcon.addEventListener('click', toggleTheme);
       if (drawerToggle) drawerToggle.addEventListener('click', toggleTheme);
       updateThemeUI();
 
+      // remember theme choice, else follow the system setting
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch (e) { }
+      if (savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) document.body.classList.add('dark');
+      updateThemeUI();
+      [themeIcon, drawerToggle].forEach(el => el && el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); } }));
+
       // Mobile nav
       const hamburger = document.getElementById('hamburgerBtn');
       const navLinks = document.getElementById('navLinks');
-      function closeMenu() { navLinks.classList.remove('open'); document.body.style.overflow = ''; }
-      function openMenu() { navLinks.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function setMenuIcon(open) { hamburger.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; hamburger.setAttribute('aria-expanded', open); }
+      function closeMenu() { navLinks.classList.remove('open'); document.body.style.overflow = ''; setMenuIcon(false); }
+      function openMenu() { navLinks.classList.add('open'); document.body.style.overflow = 'hidden'; setMenuIcon(true); }
       if (hamburger && navLinks) {
         hamburger.addEventListener('click', (e) => { e.stopPropagation(); navLinks.classList.contains('open') ? closeMenu() : openMenu(); });
         document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', closeMenu));
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks.classList.contains('open')) closeMenu(); });
+      }
+
+      // ---------- motion & polish ----------
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // staggered reveal delays for grouped items
+      document.querySelectorAll('.grid-3d, .projects-3d, .boards-3d, .metrics-strip, .hero-content').forEach(group => {
+        [...group.children].forEach((child, i) => child.style.setProperty('--stagger', (i * 90) + 'ms'));
+      });
+
+      // footer year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // scroll progress bar, nav shrink, active link, floating button, fade 3D scene behind content
+      const progressBar = document.createElement('div');
+      progressBar.className = 'scroll-progress';
+      document.body.appendChild(progressBar);
+      const navEl = document.querySelector('nav');
+      const fab = document.querySelector('.bottom-contact-btn');
+      const spySections = [...document.querySelectorAll('section[id]')];
+      const spyLinks = [...document.querySelectorAll('.nav-links > a[href^="#"]:not(.nav-cta)')];
+      let scrollTicking = false;
+      function onScroll() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+        navEl.classList.toggle('scrolled', y > 40);
+        if (fab) fab.classList.toggle('show', y > window.innerHeight * 0.6);
+        container.style.opacity = Math.max(0.3, 0.85 - (y / window.innerHeight) * 0.5);
+        let current = '';
+        spySections.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id; });
+        spyLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+        scrollTicking = false;
+      }
+      window.addEventListener('scroll', () => { if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      onScroll();
+
+      // card spotlight + 3D tilt, and mouse parallax on the 3D scene (mouse devices only)
+      if (finePointer && !reduceMotion) {
+        document.querySelectorAll('.card-3d, .proj-3d, .board-3d').forEach(card => {
+          const tilt = !card.classList.contains('board-3d');
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left, y = e.clientY - r.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+            if (tilt) {
+              card.style.setProperty('--ry', ((x / r.width - 0.5) * 8) + 'deg');
+              card.style.setProperty('--rx', (-(y / r.height - 0.5) * 8) + 'deg');
+            }
+          });
+          card.addEventListener('mouseleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+        });
+        window.addEventListener('mousemove', (e) => {
+          tx = (e.clientX / window.innerWidth - 0.5) * 0.6;
+          ty = (e.clientY / window.innerHeight - 0.5) * 0.4;
+        });
       }
     })();
   </script>
