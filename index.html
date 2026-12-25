@@ -1528,6 +1528,9 @@
 
       // 3D Scene
       const container = document.getElementById('threeCanvas');
+      let px = 0, py = 0, tx = 0, ty = 0;
+      // The 3D scene is optional: if three.js fails to load, the rest of the page must still work.
+      function initScene() {
       const scene = new THREE.Scene(); scene.background = null;
       const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 1000);
       camera.position.set(0, 0, 18);
@@ -1582,7 +1585,7 @@
       particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
       const particleSystem = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0x88aaff, size: 0.08, transparent: true, opacity: 0.5 }));
       scene.add(particleSystem);
-      let time = 0, px = 0, py = 0, tx = 0, ty = 0;
+      let time = 0;
       function animate3D() {
         requestAnimationFrame(animate3D);
         time += 0.012;
@@ -1620,6 +1623,21 @@
       }
       layoutScene();
       window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); layoutScene(); });
+      }
+
+      function startScene() {
+        try { initScene(); } catch (err) { container.style.display = 'none'; console.warn('3D background disabled:', err); }
+      }
+      if (window.THREE) {
+        startScene();
+      } else {
+        // cdnjs failed or is blocked: try a second CDN, and if that fails too, run without the 3D background
+        const backup = document.createElement('script');
+        backup.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
+        backup.onload = startScene;
+        backup.onerror = () => { container.style.display = 'none'; console.warn('three.js could not be loaded; running without the 3D background.'); };
+        document.head.appendChild(backup);
+      }
 
       // Meteor shower
       const meteorCanvas = document.getElementById('meteorCanvas');
