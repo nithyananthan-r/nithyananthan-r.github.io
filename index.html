@@ -1131,6 +1131,64 @@
       .hero-typed { font-size: 12px; max-width: 100%; }
     }
 
+    /* =====================================================================
+       FALLBACK HERO VISUAL (pure CSS) - shown only when three.js can't load
+       ===================================================================== */
+    .hero-orbit {
+      display: none; position: absolute; z-index: -1; pointer-events: none;
+      right: calc(var(--content-pad) + 20px); top: 50%;
+      width: min(34vw, 480px); aspect-ratio: 1;
+      transform: translateY(-45%); perspective: 900px; transform-style: preserve-3d;
+    }
+    body.no-3d .hero-orbit { display: block; animation: orbitIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    @keyframes orbitIn { from { opacity: 0; transform: translateY(-45%) scale(0.8); } to { opacity: 1; transform: translateY(-45%) scale(1); } }
+
+    .orbit-core {
+      position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #bfdbfe, #3b82f6 42%, #312e81 100%);
+      box-shadow: 0 0 60px rgba(59, 130, 246, 0.55), 0 0 140px rgba(139, 92, 246, 0.35), inset -12px -16px 30px rgba(0, 0, 0, 0.35);
+      animation: corePulse 4s ease-in-out infinite;
+    }
+    .orbit-core::after {
+      content: ''; position: absolute; inset: -8%; border-radius: 50%;
+      border: 1px dashed rgba(147, 197, 253, 0.7); animation: spinFlat 18s linear infinite;
+    }
+    @keyframes corePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes spinFlat { to { transform: rotate(360deg); } }
+
+    .orbit-ring {
+      position: absolute; left: 50%; top: 50%; aspect-ratio: 1; border-radius: 50%;
+      border: 2px solid rgba(96, 165, 250, 0.55); transform-style: preserve-3d;
+    }
+    .orbit-ring.r1 { width: 68%; margin: -34% 0 0 -34%; animation: spinA 14s linear infinite; }
+    .orbit-ring.r2 { width: 88%; margin: -44% 0 0 -44%; border-width: 1.5px; border-color: rgba(167, 139, 250, 0.5); animation: spinB 22s linear infinite; }
+    .orbit-ring.r3 { width: 100%; margin: -50% 0 0 -50%; border-style: dashed; border-color: rgba(96, 165, 250, 0.3); animation: spinC 32s linear infinite reverse; }
+    .orbit-ring i {
+      position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+      background: #fbbf24; box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.7);
+    }
+    .orbit-ring.r2 i { top: auto; bottom: -6px; background: #c084fc; box-shadow: 0 0 14px 4px rgba(192, 132, 252, 0.7); }
+    .orbit-ring.r3 i { top: 50%; left: auto; right: -6px; margin: -6px 0 0 0; background: #60a5fa; box-shadow: 0 0 14px 4px rgba(96, 165, 250, 0.7); }
+    @keyframes spinA { from { transform: rotateX(72deg) rotateZ(0deg); } to { transform: rotateX(72deg) rotateZ(360deg); } }
+    @keyframes spinB { from { transform: rotateX(62deg) rotateY(-24deg) rotateZ(0deg); } to { transform: rotateX(62deg) rotateY(-24deg) rotateZ(360deg); } }
+    @keyframes spinC { from { transform: rotateX(78deg) rotateY(28deg) rotateZ(0deg); } to { transform: rotateX(78deg) rotateY(28deg) rotateZ(360deg); } }
+
+    .spark {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #93c5fd;
+      box-shadow: 0 0 10px #60a5fa; animation: sparkFloat 5s ease-in-out infinite;
+    }
+    .spark.s1 { top: 8%; left: 20%; }
+    .spark.s2 { top: 18%; right: 10%; animation-delay: -1s; background: #c4b5fd; }
+    .spark.s3 { bottom: 12%; left: 12%; animation-delay: -2s; }
+    .spark.s4 { bottom: 20%; right: 18%; animation-delay: -3s; background: #fde68a; }
+    .spark.s5 { top: 45%; left: -2%; animation-delay: -4s; }
+    .spark.s6 { top: 55%; right: -3%; animation-delay: -2.5s; background: #c4b5fd; }
+    @keyframes sparkFloat { 0%, 100% { translate: 0 0; opacity: 0.4; } 50% { translate: 6px -18px; opacity: 1; } }
+
+    @media (max-width: 880px) {
+      body.no-3d .hero-orbit { right: -70px; top: 150px; width: 300px; transform: none; opacity: 0.35; animation: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1182,6 +1240,14 @@
 
     <section class="hero">
       <a href="#stack" class="scroll-cue" aria-label="Scroll to content"><span></span></a>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-core"></div>
+        <div class="orbit-ring r1"><i></i></div>
+        <div class="orbit-ring r2"><i></i></div>
+        <div class="orbit-ring r3"><i></i></div>
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+        <span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
+      </div>
       <div class="hero-content">
         <div class="hero-badge reveal"><i class="fas fa-cube"></i> FULL STACK & INDUSTRIAL ARCHITECT</div>
         <h1 class="reveal">Nithyananthan<br><span class="accent-grad">Engineering the</span><br>Physical & Digital</h1>
@@ -1626,12 +1692,13 @@
       }
 
       function startScene() {
-        try { initScene(); } catch (err) { container.style.display = 'none'; console.warn('3D background disabled:', err); }
+        try { initScene(); document.body.classList.remove('no-3d'); } catch (err) { document.body.classList.add('no-3d'); container.style.display = 'none'; console.warn('3D background disabled:', err); }
       }
       if (window.THREE) {
         startScene();
       } else {
-        // cdnjs failed or is blocked: try a second CDN, and if that fails too, run without the 3D background
+        // cdnjs failed or is blocked: show the CSS fallback visual now, try a second CDN, and swap to the real 3D scene if it loads
+        document.body.classList.add('no-3d');
         const backup = document.createElement('script');
         backup.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
         backup.onload = startScene;
